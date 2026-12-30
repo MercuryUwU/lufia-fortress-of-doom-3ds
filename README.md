@@ -16,7 +16,7 @@ Donations are very much appreciated, but never required: ☕ [ko-fi.com/mercuryu
 
 ## Download
 
-- [Download 1.0 (.zip)](downloads/Lufia-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
+- [Download 1.0 (.zip)](https://github.com/MercuryUwU/lufia-fortress-of-doom-3ds/raw/main/downloads/Lufia-3DS-v1.0.zip): `.cia` for FBI and `.3dsx` for the Homebrew Launcher.
   SHA-256 `8ac261cfcb4a2b7c418384fca08638afecd76b74eed0efcf8aded385c0ebc574`
 
 **No ROM is included.** You need your own copy: Lufia & the Fortress of Doom (USA), 1 MB, SHA-1 `904bba17f5a37fdc714c91be80082444136586ea`.
