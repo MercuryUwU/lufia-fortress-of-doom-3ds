@@ -1,0 +1,7 @@
+source/build/
+*.o
+__pycache__/
+*.sfc
+*.smc
+*.srm
+*.state

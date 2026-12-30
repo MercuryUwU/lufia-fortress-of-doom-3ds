@@ -1,0 +1,42 @@
+Lufia & the Fortress of Doom for 3DS: how to build it
+=====================================================
+You need your own ROM: Lufia & the Fortress of Doom (USA), 1 MB without a header,
+SHA-1 904bba17f5a37fdc714c91be80082444136586ea. The ROM and everything made from it stay on your
+computer; nothing of it is in this repository.
+
+Tools
+- devkitPro with devkitARM, libctru, citro3d and citro2d in /opt/devkitpro (package group 3ds-dev)
+- makerom (github.com/3DSGuy/Project_CTR) and bannertool in your PATH
+- Python 3 and bash (Linux, macOS or WSL)
+- opendsp/ holds a built copy of OpenDSP, linked for consoles without a dumped DSP firmware
+
+3DS build, from this folder
+  bash platform/build_3ds.sh lufia /path/to/your/lufia.sfc /tmp/out
+gives /tmp/out/Lufia.3dsx and .cia. The first build takes a few minutes.
+
+What it does
+1. tools/recomp.py translates the game's 65816 code to C. games/lufia/entries.txt lists the
+   addresses where code starts. Code that is not listed still runs, in a slower interpreter that
+   tools/ops65816.py makes from the same instruction table.
+2. Everything is compiled with the runtime (runtime/): memory map, picture, sound, saves, bottom
+   screen. Names, faces and maps on the bottom screen are read from the player's ROM while playing.
+
+PC test build (Linux, gcc)
+  PANEL=games/lufia/panel.c bash tools/build_host.sh lufia.sfc /tmp/rc /tmp/lufia games/lufia/entries.txt
+  mkdir /tmp/shots; /tmp/lufia lufia.sfc 3000 -shot 300 /tmp/shots -check
+"-check" compares each picture line with a slower reference renderer. See runtime/main_host.c for
+the other options (button scripts, save states, sound).
+
+The guide
+  games/lufia/story.h holds the story's goals in our own words. Maps, doors and walking rules are read
+  from the player's ROM while playing (way.h), and guide.h finds the way with them.
+  games/lufia/tests/way_test.c checks that every goal has a way. games/lufia/tests/bot.c is a test
+  player that follows the guide: use PANEL=games/lufia/tests/bot.c in the PC test build above and
+  start it with "-bot".
+
+Folders
+  runtime/      the part that is the same for every SNES game (lakesnes/ is from LakeSnes, MIT)
+  tools/        the translator, the font maker, helpers
+  platform/     3DS build script and .cia template
+  games/lufia/    this game: bottom screen (panel.c), guide, menu art
+  test/         tests of the processor and comparisons with other emulators
